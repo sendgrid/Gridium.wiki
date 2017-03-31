@@ -1,100 +1,131 @@
-Welcome to the Gridium wiki!
-
-
 ## Rspec Guidelines
 
-### Avoid deep nesting and sibling root describe blocks.
+### Use `describe`, `context`, and `it` appropriately
 
-Bad
+Even though `describe` and `context` are functionally the same, they are contextually different.
+
+`describe`s are for **things**, such as a feature.
+
+`context`s are for **states**, such as "when I click a button" or "when I receive a 404". The `before` statement should execute whatever the `context` is expressing.
+
+`it`s should always start with "should" to improve consistently and readability.
+
+**Good**
+
+```ruby
+describe "Fight Club" do
+  it "should have a first rule" do
+    expect fight_club.rules[0] to eq "You do not talk about Fight Club."
+  end
+
+  context "when a fighter yells stop" do
+    before :each do
+      fight_club.fighters[0].yell "Stop"
+    end
+
+    it "should stop the fight"
+      expect fight_club.current_fight.status to eq :over
+    end
+  end
+end
 ```
-i_am_jacks_spec.rb
-describe 'jack' do
-  describe 'as a jack\s' do
-    describe 'medulla' do
-      context 'with an oblongata' do
-        it 'makes me' do
-          #expect(me).to chuckle
-          #expect(me).to rewatch 
-describe 'jill' do
-  #and so on
+
+### Avoid deep nesting and sibling root `describe` blocks.
+
+**Bad**
+
+```ruby
+# jack_and_jill.rb
+describe "Jack" do
+  describe "as Jack's" do
+    describe "medulla" do
+      context "with an oblongata" do
+        it "should regulate heart rate" do
+           # ...
+        end
+      end
+    end
+  end
+end
+
+describe "Jill" do
+  # ...
+end
 ```
-Good
+
+**Good**
+
+```ruby
+# jack.rb
+describe "Jack's medulla" do
+  context "with an oblongata" do
+    it "should regulate heart rate" do
+       # ...
+    end
+  end
+end
+
+# jill.rb
+describe "Jill's" do
+  # ...
+end
 ```
-i_am_jacks_spec.rb
-describe 'i am jack\s' do
-  describe 'medulla oblongata' do
-    context 'when i think about it' do
-      it 'makes me chuckle' do
-        #expect(me).to chuckle
-      it 'makes me want to rewatch the movie' do
-        #expect(me).to rewatch
-```
 
-### Avoid large spec files. Use shared context to break up large specs.
+### Avoid large spec files
 
-Bad
+If your spec file is over 500 lines, consider using a shared context to break it up.
 
-`over 500 lines`
+### Set variables with `let`; use `let!` for immediate instantiation
 
-Good
+**Bad**
 
-`under 500 lines`
-
-### Set variables with let; use let! for immediate instantiation
-
-Bad
-
-```
-describe 'i am jack\s' do
+```ruby
+describe "Fight Club" do
   before :each do
     first_rule = Rule.new
   end
-  describe 'medulla oblongata' do
+end
 ```
 
-Good
+**Good**
 
-```
-describe 'i am jack\s' do
-  let(:first_rule) {Rule.new}
-  describe 'medulla oblongata' do
-```
-### One expect per test
-Bad
-
-```
-it 'rules of fight club' do
-  expect(first_rule).to eq 'You do not talk about Fight Club.'
-  expect(second_rule).to eq 'You do NOT talk about Fight Club.'
+```ruby
+describe "Fight Club" do
+  let(:first_rule) { Rule.new }
+end
 ```
 
-Good
+### One `expect` per test
 
-```
-describe 'rules of fight club' do
-  it 'first rule of fight club' do
-    expect(first_rule).to eq 'You do not talk about Fight Club.'
-  it 'second rule of fight club' do
-    expect(second_rule).to eq 'You do NOT talk about Fight Club.'
+**Bad**
+
+```ruby
+it "should declare the rules of Fight Club" do
+  expect(first_rule).to eq "You do not talk about Fight Club."
+  expect(second_rule).to eq "You do NOT talk about Fight Club."
+end
 ```
 
+**Good**
+
+```ruby
+describe "the narrator" do
+  it "should declare the first rule" do
+    expect(first_rule).to eq "You do not talk about Fight Club."
+  end
+
+  it "should declare the second rule" do
+    expect(second_rule).to eq "You do NOT talk about Fight Club."
+  end
+end
+```
 
 ### Use appropriate matchers
 
-Bad
-
-```
-  it 'first rule of fight club' do
-    expect(first_rule == 'You do not talk about Fight Club.').to eq true
-  it 'second rule of fight club' do
-    expect(second_rule).to include 'Fight Club'
-```
-
-Good
-
-```
-  it 'first rule of fight club' do
-    expect(first_rule).to eq 'You do not talk about Fight Club.'
-  it 'second rule of fight club' do
-    expect(second_rule).to eq 'You do NOT talk about Fight Club.'
+```ruby
+it "should declare the first rule" do
+  expect(first_rule == "You do not talk about Fight Club.").to eq true # bad
+  expect(first_rule).to include "Fight Club" # bad
+  expect(first_rule).to eq "You do not talk about Fight Club." # good
+end
 ```
