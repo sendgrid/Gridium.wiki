@@ -82,7 +82,7 @@ If your spec file is over 500 lines, consider using a shared context to break it
 ```ruby
 describe "Fight Club" do
   before :each do
-    first_rule = Rule.new
+    @first_rule = Rule.new
   end
 end
 ```
