@@ -35,6 +35,6 @@ cp ./geckodriver /usr/local/bin
 brew install node
 npm install -g phantomjs-prebuilt
 ```
-4. Modify gridium configuration `config.browser = :phantomjs`
+2. Modify gridium configuration `config.browser = :phantomjs`
 
 ## TODO: the rest of the properties
