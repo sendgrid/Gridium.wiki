@@ -30,9 +30,7 @@ cp ./geckodriver /usr/local/bin
 ```
 4. Modify gridium configuration `config.browser = :firefox`
 ### :phantomjs
-1. Visit https://github.com/mozilla/geckodriver/releases
-2. Download geckodriver
-3. unzip and make findable on $PATH
+1. install node.js and phantomjs
 ```
 brew install node
 npm install -g phantomjs-prebuilt
