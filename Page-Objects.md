@@ -151,6 +151,7 @@ class SignupPage < Page
   end
 
   ### Values from the page
+
   def get_username_error
     @username_error.text
   end
