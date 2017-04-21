@@ -1,5 +1,8 @@
 # [Gridium Configuration](https://github.com/sendgrid/Gridium/blob/master/lib/gridium.rb)
 In the spec helper gridium can be configured with various properties. This is the page to explain in detail how to use them.
+1. [browser](#browser)
+1. [browser_source](#browser_source)
+1. [target_environment](#target_environment)
 
 ## browser
 Use the browser setting to choose which browser to run tests with like so:
@@ -37,4 +40,35 @@ npm install -g phantomjs-prebuilt
 ```
 2. Modify gridium configuration `config.browser = :phantomjs`
 
+## browser_source
+Use these two settings for running tests using a local browser or remote browser
+
+```
+Gridium.configure do |config|
+  config.browser_source = 
+  config.target_environment = 
+end
+```
+
+### :local
+This will use a browser installed on the machine that's running the test; your laptop
+
+```
+browser_source = :local
+```
+
+### :remote
+This will use a browser installed on a node on the selenium grid
+```
+browser_source = :remote
+```
+
+## target_environment
+This is the URL to the selenium grid's hub and will only have an effect when `browser_source = :remote`
+This will allow tests to send work to browsers that are on nodes on the grid.
+```
+Gridium.configure do |config|
+  config.target_environment = "http://hub:4444/wd/hub"
+end
+```
 ## TODO: the rest of the properties
