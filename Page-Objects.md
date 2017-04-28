@@ -93,7 +93,7 @@ end
 ```
 
 # Return self, self.class.new, or a value from the page
-Page objects should offer a [fluid interface](https://en.wikipedia.org/wiki/Fluent_interface)
+Page objects should offer a [fluent interface](https://en.wikipedia.org/wiki/Fluent_interface)
 
 When the page is not updated, return self
 When the page is updated, return self.class.new (to leverage page validation in initialize method)
