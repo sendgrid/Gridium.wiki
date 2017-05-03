@@ -36,6 +36,37 @@ attr_accessor :footer, :occupation_form, :payment_form, :newsletter_matrix
 end
 ```
 
+# Element Instance Variables
+
+When possible, instantiate Gridium Element instance variables in the initialize method.
+Use good judgment when choosing id/xpath/css, etc.
+
+```
+include Gridium
+
+class LoginPage < Page
+
+  def initialize
+    @username_field = Element.new("User name field", :xpath, "//input[@role='user']"   
+    @password_field = Element.new("Password field", :xpath, "//input[@role='pass']"   
+    @login_button = Element.new("Login Button", :xpath, "//button[@role='loginButton']"   
+  end
+
+end
+```
+
+## When to think about asking for custom attributes.
+1. When an element can only be located using xpath.
+
+    ```"//div[contains(text(),'$40 /mo')"```
+
+1. When an element can only be located with a css/xpath selector with 4 or more tags.
+
+    ```"div[class*='content'] div[class*='pricing'] span div"```
+
+
+
+
 # Entry Points
 When representing pages that are entry points (login, signup, etc) provide a class method to visit the page
 
