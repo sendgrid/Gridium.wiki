@@ -71,4 +71,22 @@ Gridium.configure do |config|
   config.target_environment = "http://hub:4444/wd/hub"
 end
 ```
+
+## screenshot_on_failure
+This toggles on the taking of screenshots when using certain log levels.
+```
+Gridium.configure do |config|
+  config.screenshot_on_failure = 
+end
+```
+
+### true
+This will enable all `Log.warn` and `Log.error` messages to also take a screenshot.
+```
+config.screenshot_on_failure = true
+```
+They will be named in this format: `screenshot_yyyy_mm_dd__hh_mm_ss__log_level.png`
+
+eg: screenshot__2017_05_25__11_08_46__error.png
+
 ## TODO: the rest of the properties
